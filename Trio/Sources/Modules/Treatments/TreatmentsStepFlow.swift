@@ -80,10 +80,11 @@ enum TreatmentsStepFlow {
 
     // MARK: - Time
 
-    /// Time is shown as "Now" and resolved only when Log is tapped, so leaving the screen open
-    /// does not store an old timestamp. A time the user picked explicitly is kept as is.
-    static func submissionDate(userPickedDate: Date?, now: Date = Date()) -> Date {
-        userPickedDate ?? now
+    /// Matches the classic screen so A/B comparisons between the two UIs line up: "Now" means the
+    /// time the Treatments screen was opened (`StateModel.date` is set when the screen opens and is
+    /// not refreshed later), and a time the user picked is kept as is.
+    static func submissionDate(userPickedDate: Date?, screenOpenedAt: Date) -> Date {
+        userPickedDate ?? screenOpenedAt
     }
 
     // MARK: - Limits

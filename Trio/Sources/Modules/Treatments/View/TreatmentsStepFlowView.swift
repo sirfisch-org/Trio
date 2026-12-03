@@ -28,7 +28,7 @@ extension Treatments {
 
         @State private var step: Step = .meal
         @State private var showFatProtein = false
-        /// `nil` means "Now": the timestamp is taken when Log is tapped.
+        /// `nil` means "Now": the time the screen was opened, as on the classic screen.
         @State private var userPickedDate: Date?
         @State private var showPresetSheet = false
         @State private var showConfirmDialogForBolusing = false
@@ -626,7 +626,8 @@ extension Treatments {
             .padding(.vertical, 10)
         }
 
-        /// "Now" until the user picks a time; the actual timestamp is taken on Log.
+        /// "Now" until the user picks a time. Like the classic screen, "Now" is the time the screen
+        /// was opened, and the picker starts from that time.
         @ViewBuilder private var timeRow: some View {
             HStack {
                 Text("Time")
@@ -657,7 +658,7 @@ extension Treatments {
                         .buttonStyle(.borderless)
                         .font(.subheadline)
                 } else {
-                    Button { setPickedDate(Date()) } label: {
+                    Button { setPickedDate(state.date) } label: {
                         HStack(spacing: 4) {
                             Text("Now")
                             Image(systemName: "chevron.right").font(.footnote)
@@ -865,7 +866,10 @@ extension Treatments {
 
         private func submit() {
             focusedField = nil
-            state.date = TreatmentsStepFlow.submissionDate(userPickedDate: userPickedDate)
+            state.date = TreatmentsStepFlow.submissionDate(
+                userPickedDate: userPickedDate,
+                screenOpenedAt: state.defaultDate
+            )
             state.invokeTreatmentsTask()
         }
 

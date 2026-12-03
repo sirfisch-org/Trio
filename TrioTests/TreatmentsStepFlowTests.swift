@@ -85,15 +85,15 @@ import Testing
 
     // MARK: - Time
 
-    @Test("Time left at Now is taken at submit, not when the screen opened") func testSubmissionDateNow() {
-        let submitTime = Date(timeIntervalSince1970: 1_800_000_000)
-        #expect(Flow.submissionDate(userPickedDate: nil, now: submitTime) == submitTime)
+    @Test("Time left at Now is the time the screen opened, like the classic screen") func testSubmissionDateNow() {
+        let openedAt = Date(timeIntervalSince1970: 1_800_000_000)
+        #expect(Flow.submissionDate(userPickedDate: nil, screenOpenedAt: openedAt) == openedAt)
     }
 
     @Test("A time the user picked is kept") func testSubmissionDatePicked() {
         let picked = Date(timeIntervalSince1970: 1_700_000_000)
-        let submitTime = Date(timeIntervalSince1970: 1_800_000_000)
-        #expect(Flow.submissionDate(userPickedDate: picked, now: submitTime) == picked)
+        let openedAt = Date(timeIntervalSince1970: 1_800_000_000)
+        #expect(Flow.submissionDate(userPickedDate: picked, screenOpenedAt: openedAt) == picked)
     }
 
     // MARK: - Limits
