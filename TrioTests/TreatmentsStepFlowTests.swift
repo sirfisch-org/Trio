@@ -124,9 +124,10 @@ import Testing
     // MARK: - Log button title (matches the classic screen)
 
     @Test("Log button title for each combination of entries") func testLogButtonTitles() {
-        #expect(Flow.logButtonTitle(for: entry(carbs: 45, fat: 10, bolus: 3)) == String(localized: "Log Meal and \(String(localized: "Enact Bolus"))"))
-        #expect(Flow.logButtonTitle(for: entry(carbs: 45, bolus: 3)) == String(localized: "Log Carbs and \(String(localized: "Enact Bolus"))"))
-        #expect(Flow.logButtonTitle(for: entry(protein: 20, bolus: 3)) == String(localized: "Log FPU and \(String(localized: "Enact Bolus"))"))
+        let enactBolus = String(localized: "Enact Bolus")
+        #expect(Flow.logButtonTitle(for: entry(carbs: 45, fat: 10, bolus: 3)) == String(localized: "Log Meal and \(enactBolus)"))
+        #expect(Flow.logButtonTitle(for: entry(carbs: 45, bolus: 3)) == String(localized: "Log Carbs and \(enactBolus)"))
+        #expect(Flow.logButtonTitle(for: entry(protein: 20, bolus: 3)) == String(localized: "Log FPU and \(enactBolus)"))
         #expect(Flow.logButtonTitle(for: entry(bolus: 3)) == String(localized: "Enact Bolus"))
         #expect(Flow.logButtonTitle(for: entry(bolus: 3, externalInsulin: true)) == String(localized: "Log External Insulin"))
         #expect(Flow.logButtonTitle(for: entry(carbs: 45, fat: 10)) == String(localized: "Log Meal"))

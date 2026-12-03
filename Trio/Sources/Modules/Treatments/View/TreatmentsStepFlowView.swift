@@ -59,6 +59,9 @@ extension Treatments {
 
         // MARK: - Derived values
 
+        private var unitU: String { String(localized: "U", comment: "Units for bolus amount") }
+        private var unitG: String { String(localized: "g", comment: "Units for carbs") }
+
         private var entry: TreatmentsStepFlow.Entry {
             TreatmentsStepFlow.Entry(
                 carbs: state.carbs,
@@ -223,11 +226,11 @@ extension Treatments {
                 }
                 HStack(spacing: 3) {
                     Text("IOB").foregroundStyle(.secondary)
-                    Text("\(state.iob.formatted(.insulin)) U").fontWeight(.semibold)
+                    Text(state.iob.formatted(.insulin) + " " + unitU).fontWeight(.semibold)
                 }
                 HStack(spacing: 3) {
                     Text("COB").foregroundStyle(.secondary)
-                    Text("\(state.cob) g").fontWeight(.semibold)
+                    Text("\(Int(state.cob)) " + unitG).fontWeight(.semibold)
                 }
             }
             .font(.footnote)
@@ -390,7 +393,7 @@ extension Treatments {
 
         private var fatProteinSummary: String {
             guard state.fat > 0 || state.protein > 0 else { return String(localized: "Add") }
-            return "\(state.fat.description) g · \(state.protein.description) g"
+            return "\(state.fat.description) \(unitG) · \(state.protein.description) \(unitG)"
         }
 
         // MARK: - Step 2: Bolus
@@ -543,7 +546,7 @@ extension Treatments {
                     subtitle: (state.fat > 0 || state.protein > 0)
                         ? String(localized: "Fat \(state.fat.description) g · Protein \(state.protein.description) g")
                         : nil,
-                    value: "\(state.carbs.description) g",
+                    value: state.carbs.description + " " + unitG,
                     isEmpty: state.carbs <= 0,
                     editStep: .meal
                 )
@@ -555,7 +558,7 @@ extension Treatments {
                     subtitle: state.amount > 0
                         ? String(localized: "Recommended \(state.insulinCalculated.formatted(.insulin)) U")
                         : String(localized: "None entered"),
-                    value: "\(state.amount.formatted(.insulin)) U",
+                    value: state.amount.formatted(.insulin) + " " + unitU,
                     isEmpty: state.amount <= 0,
                     editStep: .bolus
                 )
