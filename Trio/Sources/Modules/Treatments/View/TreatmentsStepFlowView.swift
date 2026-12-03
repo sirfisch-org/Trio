@@ -146,6 +146,7 @@ extension Treatments {
                         .padding(.horizontal)
                         .padding(.bottom)
                     }
+                    .scrollDismissesKeyboard(.interactively)
                 }
                 .padding(.top, 6)
                 .safeAreaInset(edge: .bottom) {
@@ -300,18 +301,25 @@ extension Treatments {
                     .foregroundStyle(.secondary)
                     .padding(.top, 14)
 
-                TextFieldWithToolBar(
-                    text: $state.carbs,
-                    placeholder: "0",
-                    textColor: .orange,
-                    textAlignment: .center,
-                    keyboardType: .numberPad,
-                    numberFormatter: mealFormatter,
-                    unitsText: String(localized: "g", comment: "Units for carbs")
-                )
-                .font(.system(size: 46, weight: .semibold, design: .rounded))
-                .focused($focusedField, equals: .carbs)
-                .padding(.horizontal, 60)
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    StepNumberField(
+                        value: $state.carbs,
+                        keyboardType: .numberPad,
+                        formatter: mealFormatter,
+                        alignment: .trailing,
+                        textColor: .orange
+                    )
+                    .font(.system(size: 46, weight: .semibold, design: .rounded))
+                    .fixedSize()
+                    .focused($focusedField, equals: .carbs)
+
+                    Text(unitG)
+                        .font(.title2)
+                        .foregroundStyle(Color.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
+                .onTapGesture { focusedField = .carbs }
                 .padding(.vertical, 6)
                 .onChange(of: state.carbs) {
                     handleDebouncedInput()
@@ -341,28 +349,18 @@ extension Treatments {
                         Divider()
                         HStack {
                             Text("Fat")
-                            TextFieldWithToolBar(
-                                text: $state.fat,
-                                placeholder: "0",
-                                keyboardType: .numberPad,
-                                numberFormatter: mealFormatter,
-                                unitsText: String(localized: "g", comment: "Units for carbs")
-                            )
-                            .focused($focusedField, equals: .fat)
-                            .onChange(of: state.fat) { handleDebouncedInput() }
+                            StepNumberField(value: $state.fat, keyboardType: .numberPad, formatter: mealFormatter)
+                                .focused($focusedField, equals: .fat)
+                                .onChange(of: state.fat) { handleDebouncedInput() }
+                            Text(unitG).foregroundStyle(Color.secondary)
 
                             Divider().frame(width: 10)
 
                             Text("Protein")
-                            TextFieldWithToolBar(
-                                text: $state.protein,
-                                placeholder: "0",
-                                keyboardType: .numberPad,
-                                numberFormatter: mealFormatter,
-                                unitsText: String(localized: "g", comment: "Units for carbs")
-                            )
-                            .focused($focusedField, equals: .protein)
-                            .onChange(of: state.protein) { handleDebouncedInput() }
+                            StepNumberField(value: $state.protein, keyboardType: .numberPad, formatter: mealFormatter)
+                                .focused($focusedField, equals: .protein)
+                                .onChange(of: state.protein) { handleDebouncedInput() }
+                            Text(unitG).foregroundStyle(Color.secondary)
                         }
                         .padding(.horizontal)
                         .frame(minHeight: 46)
@@ -466,13 +464,12 @@ extension Treatments {
                 HStack {
                     Text("Bolus")
                     Spacer()
-                    TextFieldWithToolBar(
-                        text: $state.amount,
-                        placeholder: "0",
-                        textColor: colorScheme == .dark ? .white : .blue,
+                    StepNumberField(
+                        value: $state.amount,
+                        keyboardType: .decimalPad,
+                        formatter: formatter,
                         maxLength: 5,
-                        numberFormatter: formatter,
-                        unitsText: String(localized: "U", comment: "Units for bolus amount")
+                        textColor: colorScheme == .dark ? .white : .blue
                     )
                     .font(.title2.weight(.semibold))
                     .focused($focusedField, equals: .bolus)
@@ -481,6 +478,7 @@ extension Treatments {
                             await state.updateForecasts()
                         }
                     }
+                    Text(unitU).foregroundStyle(Color.secondary)
                 }
                 .padding(.horizontal)
                 .frame(minHeight: 54)
@@ -885,6 +883,66 @@ extension Treatments {
             }
             debounce = work
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35, execute: work)
+        }
+    }
+
+    /// Number field for the step flow. Unlike `TextFieldWithToolBar` it adds no keyboard toolbar:
+    /// the step flow's own Back / Next / Log bar already sits above the keyboard, and on iOS 26 the
+    /// toolbar's floating buttons overlapped that bar and took on the field's large font.
+    private struct StepNumberField: View {
+        @Binding var value: Decimal
+        let keyboardType: UIKeyboardType
+        let formatter: NumberFormatter
+        let maxLength: Int?
+        let alignment: TextAlignment
+        let textColor: Color
+
+        @State private var text: String = ""
+
+        init(
+            value: Binding<Decimal>,
+            keyboardType: UIKeyboardType,
+            formatter: NumberFormatter,
+            maxLength: Int? = nil,
+            alignment: TextAlignment = .trailing,
+            textColor: Color = .primary
+        ) {
+            _value = value
+            self.keyboardType = keyboardType
+            self.formatter = formatter
+            self.maxLength = maxLength
+            self.alignment = alignment
+            self.textColor = textColor
+        }
+
+        var body: some View {
+            TextField("0", text: $text)
+                .keyboardType(keyboardType)
+                .multilineTextAlignment(alignment)
+                .foregroundStyle(textColor)
+                .onAppear { text = display(value) }
+                .onChange(of: text) { _, newText in
+                    if let maxLength, newText.count > maxLength {
+                        text = String(newText.prefix(maxLength))
+                        return
+                    }
+                    if newText.isEmpty {
+                        value = 0
+                    } else if let parsed = Decimal(string: newText, locale: formatter.locale) {
+                        value = parsed
+                    }
+                }
+                .onChange(of: value) { _, newValue in
+                    // Changes made elsewhere, e.g. tapping the recommendation or picking a preset
+                    let shown = text.isEmpty ? 0 : Decimal(string: text, locale: formatter.locale)
+                    if shown != newValue {
+                        text = display(newValue)
+                    }
+                }
+        }
+
+        private func display(_ value: Decimal) -> String {
+            value == 0 ? "" : (formatter.string(from: value as NSNumber) ?? "")
         }
     }
 
