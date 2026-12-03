@@ -311,14 +311,14 @@ extension Treatments {
             }
         }
 
-        /// Fork change: scroll the focused row to the top so it stays visible. When the Bolus field is
-        /// focused, scroll to the spacer below the treatment button instead, so the Log Carbs / Enact Bolus
-        /// button sits above the floating keyboard toolbar.
+        /// Fork change: when the Bolus field is focused, scroll to the spacer below the treatment button
+        /// so the Log Carbs / Enact Bolus button sits above the floating keyboard toolbar. Other fields keep
+        /// upstream's center scroll (an anchor of .top hid Carbs under the nav bar).
         private func scrollTo(_ target: FocusedField, proxy: ScrollViewProxy) {
             if target == .bolus {
                 proxy.scrollTo(Self.keyboardToolbarSpacerID, anchor: .bottom)
             } else {
-                proxy.scrollTo(target, anchor: .top)
+                proxy.scrollTo(target, anchor: .center)
             }
         }
 
