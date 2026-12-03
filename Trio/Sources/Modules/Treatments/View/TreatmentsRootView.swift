@@ -286,7 +286,7 @@ extension Treatments {
                 // The keyboard is already on screen (e.g. the user is tabbing between fields with the
                 // arrow buttons) - there's no animation to wait for, so scroll right away.
                 withAnimation {
-                    proxy.scrollTo(targetID, anchor: .center)
+                    scrollTo(targetID, proxy: proxy)
                 }
             } else {
                 // Queue the target
@@ -307,9 +307,21 @@ extension Treatments {
 
             let duration = (notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double) ?? 0.25
             withAnimation(.easeInOut(duration: duration)) {
+                scrollTo(target, proxy: proxy)
+            }
+        }
+
+        /// Fork change: when the Bolus field is focused, scroll to the spacer below the treatment
+        /// button so the Log Carbs / Enact Bolus button sits above the floating keyboard toolbar.
+        private func scrollTo(_ target: FocusedField, proxy: ScrollViewProxy) {
+            if target == .bolus {
+                proxy.scrollTo(Self.keyboardToolbarSpacerID, anchor: .bottom)
+            } else {
                 proxy.scrollTo(target, anchor: .center)
             }
         }
+
+        private static let keyboardToolbarSpacerID = "keyboardToolbarSpacer"
 
         /// Own view for Reduced Bolus / Super Bolus toggles, the recommendation readout and the Bolus field
         @ViewBuilder private var bolusSection: some View {
@@ -424,10 +436,9 @@ extension Treatments {
                 VStack {
                     ScrollViewReader { proxy in
                         List {
-                            Section {
-                                ForecastChart(state: state)
-                                    .padding(.vertical)
-                            }.listRowBackground(Color.chart)
+                            // Forecast chart removed from this screen (fork change) so the
+                            // Log Carbs / Enact Bolus button isn't hidden by the keyboard.
+                            // The Home screen chart has the full detail.
 
                             Section {
                                 carbsTextField()
@@ -513,6 +524,12 @@ extension Treatments {
                             }.listRowBackground(Color.chart)
 
                             treatmentButton
+
+                            // Fork change: room to scroll the treatment button above the floating keyboard toolbar
+                            Color.clear
+                                .frame(height: 50)
+                                .listRowBackground(Color.clear)
+                                .id(Self.keyboardToolbarSpacerID)
                         }
                         .listSectionSpacing(sectionSpacing)
                         // iOS's default on iPhone; iPhone Duo defaults to 0, which put the first row under the sheet's bar
