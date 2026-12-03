@@ -424,10 +424,9 @@ extension Treatments {
                 VStack {
                     ScrollViewReader { proxy in
                         List {
-                            Section {
-                                ForecastChart(state: state)
-                                    .padding(.vertical)
-                            }.listRowBackground(Color.chart)
+                            // Forecast chart removed from this screen (fork change) so the
+                            // Log Carbs / Enact Bolus button isn't hidden by the keyboard.
+                            // The Home screen chart has the full detail.
 
                             Section {
                                 carbsTextField()
