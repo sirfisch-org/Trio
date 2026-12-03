@@ -79,6 +79,8 @@ struct TrioSettings: JSON, Equatable, Encodable {
     var sweetMealFactor: Decimal = 1
     var mealTimeReminderEnabled: Bool = false
     var mealTimeReminderPresets: [Decimal] = [15, 30]
+    /// Fork addition: show the step-based Treatments screen instead of the classic one.
+    var useStepTreatmentsUI: Bool = false
     var displayPresets: Bool = true
     var confirmBolus: Bool = false
     var enableQuickPickTreatments: Bool = false
@@ -311,6 +313,10 @@ extension TrioSettings: Decodable {
 
         if let rulerMarks = try? container.decode(Bool.self, forKey: .rulerMarks) {
             settings.rulerMarks = rulerMarks
+        }
+
+        if let useStepTreatmentsUI = try? container.decode(Bool.self, forKey: .useStepTreatmentsUI) {
+            settings.useStepTreatmentsUI = useStepTreatmentsUI
         }
 
         if let bolusDisplayThreshold = try? container.decode(BolusDisplayThreshold.self, forKey: .bolusDisplayThreshold) {

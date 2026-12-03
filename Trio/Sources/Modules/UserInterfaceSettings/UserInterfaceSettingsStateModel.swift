@@ -17,6 +17,7 @@ extension UserInterfaceSettings {
         @Published var homeStatsPanelFace: HomeStatsPanelFace = .timeInRange
         @Published var homeStatsPanelRange: HomeStatsPanelRange = .today
         @Published var requireAdjustmentsConfirmation: Bool = false
+        @Published var useStepTreatmentsUI: Bool = false
         @Published var currentGlucoseTarget: Decimal = 100
 
         var units: GlucoseUnits = .mgdL
@@ -28,6 +29,7 @@ extension UserInterfaceSettings {
             subscribeSetting(\.xGridLines, on: $xGridLines) { xGridLines = $0 }
             subscribeSetting(\.yGridLines, on: $yGridLines) { yGridLines = $0 }
             subscribeSetting(\.rulerMarks, on: $rulerMarks) { rulerMarks = $0 }
+            subscribeSetting(\.useStepTreatmentsUI, on: $useStepTreatmentsUI) { useStepTreatmentsUI = $0 }
             subscribeSetting(\.bolusDisplayThreshold, on: $bolusDisplayThreshold) { bolusDisplayThreshold = $0 }
 
             subscribeSetting(\.forecastDisplayType, on: $forecastDisplayType) { forecastDisplayType = $0 }
