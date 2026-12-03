@@ -112,7 +112,12 @@ extension Screen {
                 TargetsEditor.RootView(resolver: resolver, profileName: profileName)
             }
         case .treatmentView:
-            Treatments.RootView(resolver: resolver)
+            // Fork change: opt-in step-based Treatments screen (Settings > Features > User Interface)
+            if resolver.resolve(SettingsManager.self)?.settings.useStepTreatmentsUI == true {
+                Treatments.StepFlowRootView(resolver: resolver)
+            } else {
+                Treatments.RootView(resolver: resolver)
+            }
         case .history:
             History.RootView(resolver: resolver)
         case .cgm:

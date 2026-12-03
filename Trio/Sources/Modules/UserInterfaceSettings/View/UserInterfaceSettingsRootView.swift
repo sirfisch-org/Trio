@@ -677,6 +677,39 @@ extension UserInterfaceSettings {
                     headerText: String(localized: "Carbs Required Badge")
                 )
 
+                // Fork addition: opt-in step-based Treatments screen
+                SettingInputSection(
+                    decimalValue: $decimalPlaceholder,
+                    booleanValue: $state.useStepTreatmentsUI,
+                    shouldDisplayHint: $shouldDisplayHint,
+                    selectedVerboseHint: Binding(
+                        get: { selectedVerboseHint },
+                        set: {
+                            selectedVerboseHint = $0.map { AnyView($0) }
+                            hintLabel = String(localized: "Step-Based Treatments")
+                        }
+                    ),
+                    units: state.units,
+                    type: .boolean,
+                    label: String(localized: "Step-Based Treatments"),
+                    miniHint: String(
+                        localized: "Enter meals and boluses in three steps: Meal, Bolus, Review."
+                    ),
+                    verboseHint: VStack(alignment: .leading, spacing: 10) {
+                        Text("Default: OFF").bold()
+                        Text(
+                            "Turning this on replaces the Treatments screen with a step-by-step version: Meal (carbs, fat, protein and presets), then Bolus (recommendation and bolus amount), then Review (time, note and the final Log button)."
+                        )
+                        Text(
+                            "The bolus field always starts empty. Tap the recommendation to copy it into the bolus field."
+                        )
+                        Text(
+                            "Bolus recommendations, limits and logging work exactly as on the classic screen. Turn this off to go back to the classic screen at any time."
+                        )
+                    },
+                    headerText: String(localized: "Treatments")
+                ).settingsSearchTarget(label: String(localized: "Step-Based Treatments"))
+
                 SettingInputSection(
                     decimalValue: $decimalPlaceholder,
                     booleanValue: $state.requireAdjustmentsConfirmation,

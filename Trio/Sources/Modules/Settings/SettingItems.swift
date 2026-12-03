@@ -309,7 +309,8 @@ enum SettingItems {
                 "Time in Normoglycemia (TING)",
                 "Home Statistics Range",
                 "X-Axis Interval Step",
-                "Require Adjustments Confirmation"
+                "Require Adjustments Confirmation",
+                "Step-Based Treatments"
             ],
             scrollTargetLabels: [
                 "Show Y-Axis Grid Lines": "Show X-Axis Grid Lines",
