@@ -311,13 +311,14 @@ extension Treatments {
             }
         }
 
-        /// Fork change: when the Bolus field is focused, scroll to the spacer below the treatment
-        /// button so the Log Carbs / Enact Bolus button sits above the floating keyboard toolbar.
+        /// Fork change: scroll the focused row to the top so it stays visible. When the Bolus field is
+        /// focused, scroll to the spacer below the treatment button instead, so the Log Carbs / Enact Bolus
+        /// button sits above the floating keyboard toolbar.
         private func scrollTo(_ target: FocusedField, proxy: ScrollViewProxy) {
             if target == .bolus {
                 proxy.scrollTo(Self.keyboardToolbarSpacerID, anchor: .bottom)
             } else {
-                proxy.scrollTo(target, anchor: .center)
+                proxy.scrollTo(target, anchor: .top)
             }
         }
 
@@ -533,7 +534,8 @@ extension Treatments {
                         }
                         .listSectionSpacing(sectionSpacing)
                         // iOS's default on iPhone; iPhone Duo defaults to 0, which put the first row under the sheet's bar
-                        .contentMargins(.top, 35, for: .scrollContent)
+                        // Fork change: 35 -> 60 so the first row (Carbs) isn't tucked under the bar now the chart is gone
+                        .contentMargins(.top, 60, for: .scrollContent)
                         .onChange(of: focusedField) { _, newValue in
                             scrollFocusedFieldIntoView(newValue, proxy: proxy)
                         }
