@@ -1089,12 +1089,6 @@
         }
       }
     },
-    "%@ cannot be activated again until it is edited: %@" : {
-
-    },
-    "%@ cannot be activated. This start will not switch until it is edited." : {
-
-    },
     "%@ g carbs" : {
       "comment" : "Treatments step flow summary"
     },
@@ -1105,12 +1099,6 @@
       "comment" : "Treatments step flow summary"
     },
     "Bolus recommendations, limits and logging work exactly as on the classic screen. Turn this off to go back to the classic screen at any time." : {
-
-    },
-    "Cannot be activated: %@" : {
-
-    },
-    "Cannot be switched back to after another profile is activated: %@" : {
 
     },
     "Choose a different time" : {
@@ -1131,17 +1119,11 @@
     "None entered" : {
 
     },
-    "Profiles Need Attention" : {
-
-    },
     "Recommended %@ U" : {
 
     },
     "Review" : {
       "comment" : "Treatments step flow: review step title"
-    },
-    "Some basal rates of this schedule are above the max basal rate or are not rates your pump supports. Each is shown as the nearest rate that can be saved. Check them before you save." : {
-
     },
     "Step-Based Treatments" : {
 
@@ -1150,12 +1132,6 @@
 
     },
     "The bolus field always starts empty. Tap the recommendation to copy it into the bolus field." : {
-
-    },
-    "These profiles cannot be activated until they are edited: %@. Open Therapy Profiles to see why." : {
-
-    },
-    "These profiles have basal rates above %@ U/hr and cannot be activated until they are edited: %@." : {
 
     },
     "Turning this on replaces the Treatments screen with a step-by-step version: Meal (carbs, fat, protein and presets), then Bolus (recommendation and bolus amount), then Review (time, note and the final Log button)." : {
@@ -8190,6 +8166,7 @@
       }
     },
     "%@ " : {
+      "extractionState" : "stale",
       "localizations" : {
         "bg" : {
           "stringUnit" : {
@@ -9767,6 +9744,12 @@
         }
       }
     },
+    "%@ cannot be activated again until it is edited: %@" : {
+
+    },
+    "%@ cannot be activated. This start will not switch until it is edited." : {
+
+    },
     "%@ carbs" : {
       "comment" : "Accessibility: treatments face",
       "extractionState" : "stale",
@@ -10163,6 +10146,7 @@
       }
     },
     "%@ g" : {
+      "extractionState" : "stale",
       "localizations" : {
         "bg" : {
           "stringUnit" : {
@@ -11831,6 +11815,9 @@
         }
       }
     },
+    "%1$@ %2$@/5 min" : {
+      "comment" : "Glucose rate, e.g. 10 mg/dL/5 min"
+    },
     "%1$@ for %2$@" : {
       "comment" : "Summary string for temporary basal rate configuration page",
       "extractionState" : "manual",
@@ -13426,6 +13413,28 @@
         }
       }
     },
+    "%lld days" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld g" : {
       "comment" : "Carb amount in grams in the meal-time reminder summary",
       "localizations" : {
@@ -13683,6 +13692,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 小時"
+          }
+        }
+      }
+    },
+    "%lld hours" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hours"
+                }
+              }
+            }
           }
         }
       }
@@ -14080,6 +14111,28 @@
     },
     "%lld of %lld characters" : {
 
+    },
+    "%lld readings" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld reading"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld readings"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "%lld scheduled switches could not be read." : {
 
@@ -37749,6 +37802,9 @@
         }
       }
     },
+    "Adds the watch’s battery to the device status Trio uploads" : {
+
+    },
     "Adds this widget to the layout" : {
 
     },
@@ -39467,6 +39523,9 @@
           }
         }
       }
+    },
+    "Adjustments:" : {
+
     },
     "Advanced" : {
       "extractionState" : "manual",
@@ -66426,6 +66485,10 @@
         }
       }
     },
+    "Bolus Failed" : {
+      "comment" : "Alert title when a bolus failed.",
+      "isCommentAutoGenerated" : true
+    },
     "Bolus In Progress..." : {
       "localizations" : {
         "bg" : {
@@ -67888,6 +67951,9 @@
           }
         }
       }
+    },
+    "Bolus, carb and meal entries, overrides and temp targets." : {
+
     },
     "Bolus/Basal %" : {
       "localizations" : {
@@ -70283,6 +70349,9 @@
         }
       }
     },
+    "Calibration" : {
+
+    },
     "Calibration chart" : {
       "localizations" : {
         "bg" : {
@@ -72135,6 +72204,12 @@
           }
         }
       }
+    },
+    "Cannot be activated: %@" : {
+
+    },
+    "Cannot be switched back to after another profile is activated: %@" : {
+
     },
     "Cannot Enable This Setting" : {
       "localizations" : {
@@ -76078,7 +76153,11 @@
         }
       }
     },
+    "CGM Address" : {
+
+    },
     "CGM address :" : {
+      "extractionState" : "stale",
       "localizations" : {
         "bg" : {
           "stringUnit" : {
@@ -81782,6 +81861,12 @@
         }
       }
     },
+    "Choose which actions can be started from the Apple Watch. Actions the selected mode does not allow are hidden on the watch and rejected by Trio." : {
+
+    },
+    "Choose which actions can be started from the Apple Watch. See hint for more details." : {
+
+    },
     "Choose which datafield to support. Can be used independently of watchface selection." : {
       "localizations" : {
         "bg" : {
@@ -84157,6 +84242,9 @@
           }
         }
       }
+    },
+    "Companion (Default):" : {
+
     },
     "complete" : {
       "comment" : "Accessibility: onboarding chapter complete",
@@ -95672,6 +95760,9 @@
           }
         }
       }
+    },
+    "Data Source" : {
+
     },
     "Data transmission has been disabled. Now select the new watchface on your Garmin device and resume data transmission once done." : {
       "localizations" : {
@@ -108473,6 +108564,10 @@
         }
       }
     },
+    "Delivery Uncertain" : {
+      "comment" : "Alert title for a delivery uncertain alert.",
+      "isCommentAutoGenerated" : true
+    },
     "delta" : {
       "comment" : "Accessibility: glucose delta",
       "localizations" : {
@@ -118530,6 +118625,9 @@
           }
         }
       }
+    },
+    "Drop in 5 Minutes" : {
+
     },
     "Due to how the curve is calculated when using the Sigmoid Formula, increasing this setting has a different impact on the steepness of the curve than in the standard logarithmic Dynamic ISF calculation. Use caution when adjusting this setting." : {
       "localizations" : {
@@ -134790,6 +134888,9 @@
         }
       }
     },
+    "Excess noise" : {
+
+    },
     "Exercise Mode" : {
       "comment" : "Headline \"Exercise Mode\"",
       "extractionState" : "manual",
@@ -135344,6 +135445,12 @@
           }
         }
       }
+    },
+    "Expired" : {
+
+    },
+    "Expires" : {
+
     },
     "Export" : {
       "comment" : "A button that triggers the export of a PDF.",
@@ -138037,6 +138144,9 @@
         }
       }
     },
+    "Failed" : {
+
+    },
     "Failed to create a new object in %@ from %@." : {
       "localizations" : {
         "bg" : {
@@ -139653,6 +139763,10 @@
       "comment" : "A description of an error that might occur when exporting a view as a PDF. The argument is the error describing the underlying failure.",
       "isCommentAutoGenerated" : true
     },
+    "Fall Rate" : {
+      "comment" : "A label displayed above the falling fast rate section.",
+      "isCommentAutoGenerated" : true
+    },
     "falling" : {
       "comment" : "Accessibility: glucose trend",
       "localizations" : {
@@ -139783,6 +139897,10 @@
           }
         }
       }
+    },
+    "Falling Fast" : {
+      "comment" : "Glucose alert type that fires when glucose is dropping at or faster than the selected rate.",
+      "isCommentAutoGenerated" : true
     },
     "falling quickly" : {
       "comment" : "Accessibility: glucose trend",
@@ -142285,6 +142403,12 @@
         }
       }
     },
+    "Fires only when glucose is at or above this value." : {
+
+    },
+    "Fires only when glucose is at or below this value." : {
+
+    },
     "Fires when glucose drops to or below a low threshold." : {
       "localizations" : {
         "bg" : {
@@ -142805,6 +142929,10 @@
         }
       }
     },
+    "Fires when glucose is dropping at or faster than the selected rate. This is an early warning, not a prediction of a low." : {
+      "comment" : "Description of the `risingFast` glucose alert.",
+      "isCommentAutoGenerated" : true
+    },
     "Fires when glucose is forecasted to be low within the next 20 minutes." : {
       "localizations" : {
         "bg" : {
@@ -142934,6 +143062,10 @@
           }
         }
       }
+    },
+    "Fires when glucose is rising at or faster than the selected rate." : {
+      "comment" : "Description of a glucose alert type that fires when glucose is rising at or faster than the selected rate.",
+      "isCommentAutoGenerated" : true
     },
     "Fires when glucose rises to or above a high threshold." : {
       "localizations" : {
@@ -143592,6 +143724,12 @@
           }
         }
       }
+    },
+    "Flatline" : {
+
+    },
+    "Follower" : {
+
     },
     "Follows the phone's current color scheme setting at that time" : {
       "localizations" : {
@@ -150307,6 +150445,14 @@
         }
       }
     },
+    "Glucose %@, falling fast." : {
+      "comment" : "Text displayed in a notification when a glucose value is falling very fast.",
+      "isCommentAutoGenerated" : true
+    },
+    "Glucose %@, rising fast." : {
+      "comment" : "Text for an alert that displays when glucose is rising too fast.",
+      "isCommentAutoGenerated" : true
+    },
     "Glucose %1$@." : {
       "localizations" : {
         "bg" : {
@@ -156798,6 +156944,9 @@
         }
       }
     },
+    "Grace" : {
+
+    },
     "Grace period" : {
       "comment" : "Text displayed in a notification when a sensor is in the grace period.",
       "isCommentAutoGenerated" : true
@@ -158967,6 +159116,9 @@
           }
         }
       }
+    },
+    "Heartbeat" : {
+
     },
     "Help" : {
       "comment" : "Help sheet title",
@@ -194841,6 +194993,9 @@
         }
       }
     },
+    "Master" : {
+
+    },
     "Max" : {
       "comment" : "Y-axis value for the upper bound of a cone.",
       "localizations" : {
@@ -215467,6 +215622,9 @@
         }
       }
     },
+    "No treatments, overrides or temp targets. Alerts can still be snoozed from the watch." : {
+
+    },
     "No URL available" : {
       "localizations" : {
         "bg" : {
@@ -217071,6 +217229,9 @@
         }
       }
     },
+    "Not allowed by the Watch Usage Mode in Trio settings." : {
+      "comment" : "Failure message sent to watch when the watch usage mode does not allow the requested action"
+    },
     "not complete" : {
       "comment" : "Accessibility: onboarding chapter not complete",
       "localizations" : {
@@ -218385,6 +218546,12 @@
           }
         }
       }
+    },
+    "Not started" : {
+
+    },
+    "Not used" : {
+
     },
     "Note" : {
       "comment" : "Food Type / Meal Note",
@@ -225353,6 +225520,12 @@
         }
       }
     },
+    "Only When Above" : {
+
+    },
+    "Only When Below" : {
+
+    },
     "Oops, there was an issue!" : {
       "localizations" : {
         "bg" : {
@@ -231706,6 +231879,9 @@
         }
       }
     },
+    "Overrides and temp targets only. No bolus, carb or meal entries." : {
+
+    },
     "Overrides and temporary targets are not part of a profile. One that is running stays on and applies on top of the newly active profile." : {
 
     },
@@ -236097,6 +236273,9 @@
           }
         }
       }
+    },
+    "Persistent noise" : {
+
     },
     "Phone NFC required!" : {
       "extractionState" : "manual",
@@ -242087,6 +242266,9 @@
         }
       }
     },
+    "Profiles Need Attention" : {
+
+    },
     "Programmed on pump" : {
       "comment" : "Accessibility label for bolus programmed on the pump itself"
     },
@@ -243531,6 +243713,10 @@
           }
         }
       }
+    },
+    "Pump Communication Error" : {
+      "comment" : "Alert title for pump communication errors.",
+      "isCommentAutoGenerated" : true
     },
     "Pump config" : {
       "extractionState" : "manual",
@@ -246035,6 +246221,9 @@
           }
         }
       }
+    },
+    "Quality" : {
+
     },
     "Quantity Carbs" : {
       "localizations" : {
@@ -251542,6 +251731,9 @@
         }
       }
     },
+    "Remaining" : {
+
+    },
     "Remaining Carbs Cap" : {
       "comment" : "Remaining Carbs Cap",
       "localizations" : {
@@ -253526,6 +253718,9 @@
           }
         }
       }
+    },
+    "Required" : {
+
     },
     "Requires Allow Uploading to Nightscout. Supported for Dexcom G6 and G7." : {
 
@@ -256949,6 +257144,13 @@
         }
       }
     },
+    "Rise in 5 Minutes" : {
+
+    },
+    "Rise Rate" : {
+      "comment" : "A label displayed above the rate of glucose increase.",
+      "isCommentAutoGenerated" : true
+    },
     "rising" : {
       "comment" : "Accessibility: glucose trend",
       "localizations" : {
@@ -257079,6 +257281,10 @@
           }
         }
       }
+    },
+    "Rising Fast" : {
+      "comment" : "Glucose alert type for rising glucose.",
+      "isCommentAutoGenerated" : true
     },
     "rising quickly" : {
       "comment" : "Accessibility: glucose trend",
@@ -261016,6 +261222,9 @@
         }
       }
     },
+    "Searching for the transmitter" : {
+
+    },
     "Second line on Trio Glucose, Trio Gauge and Trio Chart." : {
 
     },
@@ -264300,6 +264509,9 @@
         }
       }
     },
+    "Sensor" : {
+
+    },
     "Sensor Age" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -264989,6 +265201,9 @@
           }
         }
       }
+    },
+    "Sensor error" : {
+
     },
     "Sensor expired" : {
       "comment" : "Text displayed in a notification when a sensor has expired.",
@@ -269558,6 +269773,9 @@
 
     },
     "Share Trio Logs" : {
+
+    },
+    "Shared Calendar" : {
 
     },
     "Shared Secret" : {
@@ -279308,6 +279526,9 @@
         }
       }
     },
+    "Some basal rates of this schedule are above the max basal rate or are not rates your pump supports. Each is shown as the nearest rate that can be saved. Check them before you save." : {
+
+    },
     "Some files didn't reach the Trio team's server. Please try again." : {
 
     },
@@ -285669,6 +285890,9 @@
           }
         }
       }
+    },
+    "Stopped" : {
+
     },
     "Stopped Override successfully." : {
       "comment" : "Stopped Override successfully",
@@ -293969,6 +294193,9 @@
           }
         }
       }
+    },
+    "Temporary sensor issue" : {
+
     },
     "Temporary Target" : {
       "localizations" : {
@@ -302319,6 +302546,12 @@
         }
       }
     },
+    "These profiles cannot be activated until they are edited: %@. Open Therapy Profiles to see why." : {
+
+    },
+    "These profiles have basal rates above %@ U/hr and cannot be activated until they are edited: %@." : {
+
+    },
     "These thresholds drive the chart band colors, statistics in-range buckets, Live Activity colors, and Contact Image colors." : {
       "localizations" : {
         "bg" : {
@@ -308008,6 +308241,12 @@
           }
         }
       }
+    },
+    "This is the rate of drop per 5 minutes, measured over the last 15 minutes. Fires when glucose drops at least this fast." : {
+
+    },
+    "This is the rate of rise per 5 minutes, measured over the last 15 minutes. Fires when glucose rises at least this fast." : {
+
     },
     "This is useful for slow-absorbing meals where high fat, protein, or fiber can delay carb absorption and cause a slower rise in blood sugar, so a reduced bolus helps match insulin to the delayed effect." : {
       "localizations" : {
@@ -318982,6 +319221,10 @@
           }
         }
       }
+    },
+    "Transmitter expired" : {
+      "comment" : "Text displayed in a notification when a CGM's transmitter expired.",
+      "isCommentAutoGenerated" : true
     },
     "Transmitter ID" : {
       "comment" : "CGM Transmitter ID",
@@ -334046,6 +334289,9 @@
         }
       }
     },
+    "Upload Watch Readings to Nightscout" : {
+
+    },
     "Uploads to Tidepool are paused. Tap to log in." : {
 
     },
@@ -339098,6 +339344,9 @@
         }
       }
     },
+    "View:" : {
+
+    },
     "Voice" : {
       "comment" : "Display name for the voice-only alarm sound set.",
       "isCommentAutoGenerated" : true
@@ -339499,6 +339748,9 @@
           }
         }
       }
+    },
+    "Warming up" : {
+
     },
     "Warmup %lld min" : {
       "comment" : "Watch: minutes left of the sensor's warmup"
@@ -341071,6 +341323,9 @@
         }
       }
     },
+    "Watch Battery to Nightscout" : {
+
+    },
     "Watch Configuration" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -341204,6 +341459,45 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手錶設定"
+          }
+        }
+      }
+    },
+    "Watch Usage Mode" : {
+
+    },
+    "watch_usage_mode_adjustments" : {
+      "comment" : "Watch usage mode",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Adjustments"
+          }
+        }
+      }
+    },
+    "watch_usage_mode_companion" : {
+      "comment" : "Watch usage mode",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Companion"
+          }
+        }
+      }
+    },
+    "watch_usage_mode_view" : {
+      "comment" : "Watch usage mode",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "View"
           }
         }
       }
@@ -346324,6 +346618,9 @@
     "When this is on, the urgent low alarm the watch raises for its own readings sounds even in Silent Mode. The watch asks for permission the first time." : {
 
     },
+    "When this is on, the watch reports its battery level and charging to the iPhone, and Trio adds it to the device status it uploads to Nightscout, where followers such as LoopFollow can show it. Off by default: anyone who can see your Nightscout sees it too." : {
+
+    },
     "When true, raises BG target when autosens detects sensitivity" : {
       "comment" : "”Sensitivity Raises Target\"",
       "extractionState" : "manual",
@@ -346596,6 +346893,9 @@
 
     },
     "When your CGM reports a state where it cannot give a usable reading, such as a sensor error or warmup, Trio uploads that state to Nightscout as a note. Supported for Dexcom G6 and G7." : {
+
+    },
+    "When your iPhone stops getting readings, your watch sends its own readings to Nightscout, so your followers still see them.\n\nYour watch needs internet for this, through your iPhone, Wi-Fi or cellular. Without it, the watch sends the readings later, up to one day after they were taken." : {
 
     },
     "which is below your Threshold (" : {
