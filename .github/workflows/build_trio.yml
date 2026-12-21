@@ -318,6 +318,9 @@ jobs:
             exit 1
           fi
 
+      - name: Clear leftover keychain on my Mac
+        uses: ./.github/actions/clear-mac-keychain
+
       # Install project dependencies
       - name: Install Project Dependencies
         run: bundle install

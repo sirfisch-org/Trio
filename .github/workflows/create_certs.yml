@@ -41,6 +41,9 @@ jobs:
             exit 1
           fi
 
+      - name: Clear leftover keychain on my Mac
+        uses: ./.github/actions/clear-mac-keychain
+
       # Install project dependencies
       - name: Install Project Dependencies
         run: bundle install
@@ -98,6 +101,9 @@ jobs:
 
         - name: Checkout repository
           uses: actions/checkout@v5
+
+        - name: Clear leftover keychain on my Mac
+          uses: ./.github/actions/clear-mac-keychain
 
         - name: Install dependencies
           run: bundle install

@@ -1,0 +1,22 @@
+name: Clear leftover fastlane keychain
+description: >
+  On a self-hosted Mac (use_my_mac), delete the temporary keychain that an earlier
+  run left behind and make the login keychain the default again. Otherwise fastlane
+  setup_ci finds the old keychain, can't unlock it and fails with exit status 51.
+  Does nothing on GitHub-hosted runners.
+runs:
+  using: composite
+  steps:
+    - name: Delete fastlane_tmp_keychain and reset default keychain
+      if: runner.environment == 'self-hosted'
+      shell: bash
+      run: |
+        LOGIN="$HOME/Library/Keychains/login.keychain-db"
+        for KC in "$HOME/Library/Keychains/fastlane_tmp_keychain-db" "$HOME/Library/Keychains/fastlane_tmp_keychain"; do
+          if [ -e "$KC" ]; then
+            security delete-keychain "$KC" 2>/dev/null || rm -f "$KC"
+            echo "Deleted leftover keychain $KC"
+          fi
+        done
+        security list-keychains -d user -s "$LOGIN"
+        security default-keychain -d user -s "$LOGIN"
